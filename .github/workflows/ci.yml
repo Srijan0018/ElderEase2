@@ -27,7 +27,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt -r requirements-dev.txt
       - name: Compile check
-        run: python -m compileall -q app ../Voice/app ../OCR_Mapping/app
+        run: python -m compileall -q app ../Voice/Voice/app ../OCR_Mapping/OCR_Mapping/app
       - name: Debug backend imports
         run: |
           echo "Current directory:"
@@ -52,7 +52,7 @@ jobs:
           AUTH_MODE: local
           DATA_BACKEND: sqlite
           AUTH_JWT_SECRET: ci-only-secret-not-for-production
-        run: python -m pytest -q tests ../Voice/tests ../OCR_Mapping/tests
+        run: python -m pytest -q tests ../Voice/Voice/tests ../OCR_Mapping/OCR_Mapping/tests
 
   frontend:
     name: Web + extension build
