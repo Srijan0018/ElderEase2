@@ -28,6 +28,20 @@ jobs:
           pip install -r requirements.txt -r requirements-dev.txt
       - name: Compile check
         run: python -m compileall -q app ../Voice/app ../OCR_Mapping/app
+      - name: Debug backend imports
+        run: |
+          echo "Current directory:"
+          pwd
+
+          echo "Checking mapping_rules.py:"
+          ls -la app/services/
+
+          echo "Checking Git tracking:"
+          git ls-files app/services/mapping_rules.py
+
+          echo "Checking Python package resolution:"
+          python -c "import app; print('APP:', app.__file__)"
+          python -c "import app.services.mapping_rules; print('MAPPING RULES IMPORT OK')"
       - name: Run tests
         env:
           ENVIRONMENT: test
